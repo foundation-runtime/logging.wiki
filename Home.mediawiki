@@ -19,15 +19,12 @@ The Foundation Logging should be used in ALL Foundation java components.
 = Maven Info =
 
 <source lang="xml">
-
 <groupId>com.cisco.oss.foundation</groupId>
 <artifcatId>logging-api</artifcatId>
 <version>Latest Version</version>
-
 <groupId>com.cisco.oss.foundation</groupId>
 <artifcatId>logging-log4j</artifcatId>
 <version>Latest Version</version></pre><!-- code end-->
-
 </source>
 
 
@@ -203,7 +200,6 @@ To apply this:
 
 <source lang="ini">
 log4j.appender.logfile.LogFileScavenger=com.cisco.oss.foundation.logging.appender.HistoryLogFileScavenger
-
 #The number of days it keeps files can also be configured. By default maxFileAge=7.
 log4j.appender.logfile.MaxFileAge=10
 </source>
@@ -235,9 +231,7 @@ If you want to write to more than one file, you need to add another appender and
 
 <source lang="ini">
 log4j.rootCategory=error, logfile
-
 log4j.logger.otherLogger=info, logfile2
-
 log4j.loggerFactory=com.cisco.oss.foundation.logging.FoundationLogFactory
 
 # "logfile" is just a suggested name, you can rename as needed.
@@ -246,7 +240,6 @@ log4j.loggerFactory=com.cisco.oss.foundation.logging.FoundationLogFactory
 log4j.appender.logfile=com.cisco.oss.foundation.logging.appender.LogFileAppender
 # the file is a sample and of course could be any name you want.
 log4j.appender.logfile.file=./log/stat_rolling.log
-
 
 # "logfile2" is just a suggested name, you can rename as needed.
 # This is an example of adding a new appender
@@ -335,7 +328,6 @@ log4j.logger.org.springframework=error
 #connection pool component
 log4j.logger.com.mchange=error
 
-
 ###################################################################################
 #'logfile' appender settings:
 #The logfile appender is of type 'LogFileAppender' which is automatically d
@@ -347,11 +339,9 @@ log4j.logger.com.mchange=error
 log4j.appender.logfile=com.cisco.oss.foundation.logging.appender.LogFileAppender
 log4j.appender.logfile.file=/var/log/cisco/<appname>/<appname>.log
 
-
 ###################################################################################
 # Additional logging settings:
 # By default should be commented out, and appear as place holders.
-
 # default set to true - archiving enabled
 #FoundationLogger.archiveFiles=false
 
@@ -394,9 +384,7 @@ int actionType;
 String householdType;
 int deviceCount;
 }
-
 logger.info( new HouseHouseholdTransaction( 6492,"CreateHousehold", "Multi", 10),"");
-
 </source>
 
 
@@ -427,8 +415,6 @@ This section describes the solution in depth and will answer some commonly asked
 To use the Marker API you will have to use the slf4j API. Regardless, we expect users to use the fl4j API which will enable switch to another slf4j binding seamlessly to the applicative code.
 
 {{prettynote|On your pom file you must make sure yo do not get slf4j or log4j or logback or any slf4j binding other than the one used in Foundation Logging.}}
-
-
 
 ==== How to use Foundation Logging Markers ====
 
@@ -519,7 +505,6 @@ public static final String COND_FORMAT_1 = "my human readbale format 1";
 public static final String COND_FORMAT_2 = "my human readbale format 2";
 public static final String COND_FORMAT_3 = "my human readbale format 3";
 
-
 public TransactionMarker(String sessionId) {
 this.sessionId = sessionId;
 }
@@ -540,7 +525,6 @@ private String destinationId;
 private String destinationType;
 @UserField
 private String messagePayload;
-
 
 public TransactionMarker setEventType(FoundationLoggingEventType eventType) {
 this.eventType = eventType;
@@ -614,7 +598,6 @@ return destinationType;
 public String getMessagePayload() {
 return messagePayload;
 }
-
 }
 </source>
 
@@ -644,24 +627,7 @@ Here is an XML example. Note that the minimum required elements and attributes a
 
 All other elements and attributes are optional and follow the same logic described above for the annotations.
 
-
 <source lang="xml">
-<!--
-~ Copyright 2014 Cisco Systems, Inc.
-~
-~ Licensed under the Apache License, Version 2.0 (the "License");
-~ you may not use this file except in compliance with the License.
-~ You may obtain a copy of the License at
-~
-~ http://www.apache.org/licenses/LICENSE-2.0
-~
-~ Unless required by applicable law or agreed to in writing, software
-~ distributed under the License is distributed on an "AS IS" BASIS,
-~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-~ See the License for the specific language governing permissions and
-~ limitations under the License.
--->
-
 <markers xsi:noNamespaceSchemaLocation="http://ch-infra.il.nds.com/cabResources/messageFormat.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 <marker id="com.cisco.oss.foundation.logging.structured.test.TransactionMarker">
 <defaultAppender defaultFormat="My default format for %u{sourceId} and %u{sourceType} and %u{base}">
