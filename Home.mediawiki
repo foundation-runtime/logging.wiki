@@ -28,7 +28,7 @@ The Foundation Logging should be used in ALL Foundation java components.
 <artifcatId>logging-log4j</artifcatId>
 <version>Latest Version</version></pre><!-- code end-->
 
-</source >
+</source>
 
 
 = Releases =
@@ -71,7 +71,7 @@ In order to enable Foundation Logging you need to add this row in your config fi
 
 <source lang="ini">
 log4j.loggerFactory=com.cisco.oss.foundation.logging.FoundationLogFactory
-</syntaxhighligt>
+</source>
 
 
 === Enable Logging Pattern ===
