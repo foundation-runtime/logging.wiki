@@ -18,7 +18,7 @@ The Foundation Logging should be used in ALL Foundation java components.
 
 = Maven Info =
 
-<syntaxhighlight lang="xml">
+<source lang="xml">
 
 <groupId>com.cisco.oss.foundation</groupId>
 <artifcatId>logging-api</artifcatId>
@@ -28,7 +28,7 @@ The Foundation Logging should be used in ALL Foundation java components.
 <artifcatId>logging-log4j</artifcatId>
 <version>Latest Version</version></pre><!-- code end-->
 
-</syntaxhighlight >
+</source >
 
 
 = Releases =
@@ -69,7 +69,7 @@ As we currently only support log4j, you must add the log4j configuration file to
 In order to enable Foundation Logging you need to add this row in your config file:
 
 
-<syntaxhighlight lang="ini">
+<source lang="ini">
 log4j.loggerFactory=com.cisco.oss.foundation.logging.FoundationLogFactory
 </syntaxhighligt>
 
@@ -88,10 +88,10 @@ file - file name including path of the base file.
 Sample of minimum appender definition:
 
 
-<syntaxhighlight lang="ini">
+<source lang="ini">
 log4j.appender.logfile=com.cisco.oss.foundation.logging.appender.LogFileAppender
 log4j.appender.logfile.file=./log/stat_rolling.log
-</syntaxhighlight>
+</source>
 
 
 Optional parameters in the config file are:
@@ -105,13 +105,13 @@ Override this property only if you want to omit part of the Foundation Logging d
 Sample of full appender definition:
 
 
-<syntaxhighlight lang="ini">
+<source lang="ini">
 log4j.appender.logfile=com.cisco.oss.foundation.logging.appender.LogFileAppender
 log4j.appender.logfile.file=./log/stat_rolling.log
 log4j.appender.logfile.DatePattern=.yyyy-MM-dd
 log4j.appender.logfile.MaxFileSize=100MB
 log4j.appender.logfile.MaxRollFileCount=100
-</syntaxhighlight>
+</source>
 
 
 === Conversion Pattern ===
@@ -121,9 +121,9 @@ The LogFileAppender automatically sets the ConversionPattern:
 In LogFileAppender the pattern is:
 
 
-<syntaxhighlight lang="ini">
+<source lang="ini">
 %d{yyyy/MM/dd HH:mm:ss.SSS}{UTC} [%c{1}] [%t]: %audit %p: %X{flowCtxt} %sl %errorcode %throwable{full} %n.
-</syntaxhighlight>
+</source>
 
 {{prettynote|%sl is used instead of %m and %sl{pretty} is used instead of %pm. %pm and %m are still supported, but will not support structured logging anymore.}}
 
