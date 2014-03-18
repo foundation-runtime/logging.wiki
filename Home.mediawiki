@@ -376,11 +376,7 @@ int transactionId = 6492;
 String actionType = "CreateHousehold";
 String householdType = "Multi";
 int deviceCount = 10;
-
-
-
 logger.Log( "Transaction " + transactionId + " of type " + actionType + "( " + householdType + ") " + " was received for creation of " + deviceCount + " devices");
-
 </source>
 
 What is happening here? A component is logging information about a request to create a certain type of household. So far so good. Except that once in the log file, all the data points themselves - transactionId, actionType, householdType and deviceCount have essentially been "deconstructed" into a string. To reestablish these values - let's say for the purpose of BI analysis or log file playback, a process of parsing will be necessary. Parsing is expensive (developer time) and error prone.
