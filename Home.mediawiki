@@ -18,14 +18,15 @@ The Foundation Logging should be used in ALL Foundation java components.
 
 = Maven Info =
 
-<source lang="xml">
+<pre>
 <groupId>com.cisco.oss.foundation</groupId>
 <artifcatId>logging-api</artifcatId>
 <version>Latest Version</version>
+
 <groupId>com.cisco.oss.foundation</groupId>
 <artifcatId>logging-log4j</artifcatId>
 <version>Latest Version</version></pre><!-- code end-->
-</source>
+</pre>
 
 
 = Releases =
@@ -290,7 +291,7 @@ In order to meet the requirement of "enabling persistent data" which is to print
 Following is the Foundation headend default log4j.properties configuration file. As a rule this sample should be used as is (except for changes to log file names as appropriate).
 
 
-<source lang="ini">
+<pre>
 ###################################################################################
 #NEVER ERASE OR EDIT THE FOLLOWING LINE.
 
@@ -348,7 +349,7 @@ log4j.appender.logfile.file=/var/log/cisco/<appname>/<appname>.log
 #default set to true - log is rolled after restart of process.
 #(Use ‘tail –F’ and not ‘tail –f’ to get tail to show the new file after rollover.)
 #FoundationLogger.rollOnStartup=false
-</source>
+</pre>
 
 {{prettynote|In the above you see an example of two third parties which we recommend to always be in error level.}}
 
