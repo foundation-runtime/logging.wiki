@@ -261,22 +261,14 @@ log4j.appender.logfile.file=./log/stat_rolling.log
 If you have in your messages more than one line (e.g. you use '<nowiki>n</nowiki>'), you can format them so they all start aligned and start on the same position.
 
 To enable this, we now support using "%sl[[pretty]]" in the conversion pattern instead of "%sl" (in the past we used %pm for pretty messagem, and %m for regular message - which still works but does not support StrecturedLogging).
-{| width="100%" style="padding: 20px; margin-left:20px; border:solid; border-color:#aaa; border-width:0px; text-align:left; background-color:#D8E4F1;"
-|-
-|  <span style="color:#0000AA">'''INFO''':</span> '''Note'''<hr>
-|-
-
-<div style="white-space: pre">This is not the default for logfile. Default conversion pattern for logfile still uses %sl.</div>
-|}
-<br/>
+{{prettynote|This is not the default for logfile. Default conversion pattern for logfile still uses %sl.}}
 
 Example of use:
 
 
-<!-- code start-->
-<pre style="margin-left:20px; font-size:1.4em; background-color:#fdfdfd">log4j.appender.logfile.layout.ConversionPattern=%d[yyyy/MM/dd HH:mm:ss.SSS][UTC] %p: %sl[pretty] %n</pre><!-- code end-->
-
-
+<source lang="ini">
+log4j.appender.logfile.layout.ConversionPattern=%d[yyyy/MM/dd HH:mm:ss.SSS][UTC] %p: %sl[pretty] %n
+</source>
 
 === How to Enable Asynchronous Logging ===
 
@@ -287,17 +279,11 @@ To enable Asynchronous logging you need to add a new parameter in the log4j.prop
 Usage example (The square braces are a must and are NOT place holders):
 
 
-<!-- code start-->
-<pre style="margin-left:20px; font-size:1.4em; background-color:#fdfdfd">FoundationLogger.asyncAppenderReferences=[rollingfile]</pre><!-- code end-->
-{| width="100%" style="padding: 20px; margin-left:20px; border:solid; border-color:#aaa; border-width:0px; text-align:left; background-color:#D8E4F1;"
-|-
-|  <span style="color:#0000AA">'''INFO''':</span> '''Note'''<hr>
-|-
+<source lang="ini">
+FoundationLogger.asyncAppenderReferences=[rollingfile]
+</source>
 
-<div style="white-space: pre">The value of the FoundationLogger.asyncAppenderReferences property should confirm with: [[appender_name|appender_name]],[[appender_name|appender_name]]...</div>
-|}
-<br/>
-
+{{prettynote|The value of the FoundationLogger.asyncAppenderReferences property should confirm with: [[appender_name|appender_name]],[[appender_name|appender_name]]...}}
 
 
 == Application State ==
@@ -305,14 +291,13 @@ Usage example (The square braces are a must and are NOT place holders):
 In order to meet the requirement of "enabling persistent data" which is to print some logs at the beginning of each file - please use the ApplicationState class. See java doc for info on the API.
 
 
-
 = log4j Default Configuration File =
 
 Following is the Foundation headend default log4j.properties configuration file. As a rule this sample should be used as is (except for changes to log file names as appropriate).
 
 
-<!-- code start-->
-<pre style="margin-left:20px; font-size:1.4em; background-color:#fdfdfd">###################################################################################
+<source lang="ini">
+###################################################################################
 #NEVER ERASE OR EDIT THE FOLLOWING LINE.
 
 log4j.loggerFactory=com.cisco.oss.foundation.logging.FoundationLogFactory
@@ -371,40 +356,31 @@ log4j.appender.logfile.file=/var/log/cisco/<appname>/<appname>.log
 
 #default set to true - log is rolled after restart of process.
 #(Use ‘tail –F’ and not ‘tail –f’ to get tail to show the new file after rollover.)
-#FoundationLogger.rollOnStartup=false</pre><!-- code end-->
-{| width="100%" style="padding: 20px; margin-left:20px; border:solid; border-color:#aaa; border-width:0px; text-align:left; background-color:#D8E4F1;"
-|-
-|  <span style="color:#0000AA">'''INFO''':</span> '''Note'''<hr>
-|-
+#FoundationLogger.rollOnStartup=false
+</source>
 
-<div style="white-space: pre">In the above you see an example of two third parties which we recommend to always be in error level.</div>
-|}
-<br/>
-
-
-
-
+{{prettynote|In the above you see an example of two third parties which we recommend to always be in error level.}}
 
 == Foundation Structured Logging ==
 
-
-
 === Introduction ===
-
 
 ==== What is Structured Logging? ====
 
 To understand the notion of "structured" logging, it's useful to consider the current situation. Take a look at this snippet.
 
 
-<!-- code start-->
-<pre style="margin-left:20px; font-size:1.4em; background-color:#fdfdfd">int transactionId = 6492;
+<source lang="java">
+int transactionId = 6492;
 String actionType = "CreateHousehold";
 String householdType = "Multi";
-int deviceCount = 10;</pre><!-- code end-->
+int deviceCount = 10;
+
 
 
 logger.Log( "Transaction " + transactionId + " of type " + actionType + "( " + householdType + ") " + " was received for creation of " + deviceCount + " devices");
+
+</source>
 
 What is happening here? A component is logging information about a request to create a certain type of household. So far so good. Except that once in the log file, all the data points themselves - transactionId, actionType, householdType and deviceCount have essentially been "deconstructed" into a string. To reestablish these values - let's say for the purpose of BI analysis or log file playback, a process of parsing will be necessary. Parsing is expensive (developer time) and error prone.
 
@@ -413,8 +389,8 @@ At the conceptual level there is a flaw here. The component 'knows' the values f
 '''Structured Logging is that better option.''' It will allow component developers to use a standard based mechanism to log messages, without having to deconstruct the data points in the process. Consider the following pseudo code:
 
 
-<!-- code start-->
-<pre style="margin-left:20px; font-size:1.4em; background-color:#fdfdfd">class HouseHouseholdTransaction
+<source lang="java">
+class HouseHouseholdTransaction
 {
 int transactionId;
 int actionType;
@@ -422,22 +398,22 @@ String householdType;
 int deviceCount;
 }
 
-logger.info( new HouseHouseholdTransaction( 6492,"CreateHousehold", "Multi", 10),"");</pre><!-- code end-->
+logger.info( new HouseHouseholdTransaction( 6492,"CreateHousehold", "Multi", 10),"");
+
+</source>
 
 
 A configuration/resource file could define a pattern for the human readable log file, something like:
 
 
-<!-- code start-->
-<pre style="margin-left:20px; font-size:1.4em; background-color:#fdfdfd">messagetype.HouseHouseholdTransaction.format = "Transaction $transactionId of type $actionType ( $householdType ) was received for creation of $deviceCount $devices"</pre><!-- code end-->
+<source lang="java">
+messagetype.HouseHouseholdTransaction.format = "Transaction $transactionId of type $actionType ( $householdType ) was received for creation of $deviceCount $devices"
+</source>
 
 
 Because the data points of HouseHouseholdTransaction are available to Foundation Logging infrastructure, it’s now possible to implement additional appenders that can work with ‘ HouseHouseholdTransaction ’ directly and do all types of interesting things in the area of playback and BI.
 
-
 '''In summary, 'Structured Logging' is a mechanism, based on standard logging API, to allow components to maintain a log message's data points in structured fashion, to provide visibility and control for logging to human readable files, BI data files or playback files.'''
-
-
 
 ==== Implementation ====
 
@@ -447,21 +423,13 @@ One of the basic concepts in slf4j is the notion of a [[http://slf4j.org/api/org
 
 Markers allow us to enable users to log their logs, that are targeted to an external consumer (as mentioned above), using markers themselves to enrich the log event with log event specific data which is not part of the regular log message or payload (e.g. source host in case of remote request handler or correlation id etc.).
 
-
-
 === In Depth Implementation ===
 
 This section describes the solution in depth and will answer some commonly asked questions.
 
 To use the Marker API you will have to use the slf4j API. Regardless, we expect users to use the fl4j API which will enable switch to another slf4j binding seamlessly to the applicative code.
-{| width="100%" style="padding: 20px; margin-left:20px; border:solid; border-color:#aaa; border-width:0px; text-align:left; background-color:#D8E4F1;"
-|-
-|  <span style="color:#0000AA">'''INFO''':</span> '''Note'''<hr>
-|-
 
-<div style="white-space: pre">On your pom file you must make sure yo do not get slf4j or log4j or logback or any slf4j binding other than the one used in Foundation Logging.</div>
-|}
-<br/>
+{{prettynote|On your pom file you must make sure yo do not get slf4j or log4j or logback or any slf4j binding other than the one used in Foundation Logging.}}
 
 
 
@@ -469,17 +437,7 @@ To use the Marker API you will have to use the slf4j API. Regardless, we expect 
 
 '''When using Foundation Logging Markers to log transaction activity, you should always use the same Marker type for all steps in the transaction. Thus, the Marker type should have some type of 'state' field that describes the current transaction phage (examples: START, SUCCESS, FAILURE). As per explanation below, it's possible to define multiple human readable output formats for the same Marker, depending on its state.'''
 
-<!-- warning start -->
-{| width="100%" style="padding: 20px; margin-left:20px; border:solid; border-color:#aaa; border-width:0px; text-align:left; background-color:#FFCCCC;"
-|-
-|  <span style="color:#AA0000">'''WARNING''':</span> '''Warning'''<hr>
-|-
-
-<div style="white-space: pre">
-You must use surefire plugin version 2.12.4 or higher for your builds to succeed on Jenkins/Hudson.
-</div>
-|}
-<br/>
+{{prettywarning|You must use surefire plugin version 2.12.4 or higher for your builds to succeed on Jenkins/Hudson.}}
 
 ===== Human readable logs =====
 
@@ -493,15 +451,16 @@ Any field you want to expose and use in an external pattern should be annotated 
 
 The UserField annotation can, optionally, be set with 2 attributes:
 
-<nowiki>*</nowiki>suppressNull - set to true if you wish a field to be omitted when its value is not set. default is false meaning if a field in the marker is not filled, a "null" string will be used.
-<nowiki>*</nowiki>description - for future use, you may add description of this field.
+*suppressNull - set to true if you wish a field to be omitted when its value is not set. default is false meaning if a field in the marker is not filled, a "null" string will be used.
+*description - for future use, you may add description of this field.
 
-Marker fields annotated by @UserField are accesible from the pattern layout by using the %u<nowiki>{</nowiki>fieldName} syntax.
+Marker fields annotated by @UserField are accesible from the pattern layout by using the %u{fieldName} syntax.
 
 For example:
 
-<!-- code start-->
-<pre style="margin-left:20px; font-size:1.4em; background-color:#fdfdfd">My default format for %u{sourceId} and %u{sourceType}</pre><!-- code end-->
+<source lang="ini">
+My default format for %u{sourceId} and %u{sourceType}
+</source>
 
 
 In the above example, in runtime, the actual values of "sourceId" and "sourceType" fields will be inserted in their designated place holders.
@@ -518,23 +477,12 @@ Upon Component start-up, Foundation Logging scans the classpath and finds all ma
 
 The logic of the annotations is as follows: Between @FieldCriterion there is an AND relationship. Between the @ConditionalFormat annotations there is a OR relationship. you can see the generated class source in the log file if you turn on TRACE level debug on the "log4j.logger.com.cisco.oss.foudnation.logging" logger in your log4j.properties.
 
-<!-- warning start -->
-{| width="100%" style="padding: 20px; margin-left:20px; border:solid; border-color:#aaa; border-width:0px; text-align:left; background-color:#FFCCCC;"
-|-
-|  <span style="color:#AA0000">'''WARNING''':</span> '''Warning'''<hr>
-|-
-
-<div style="white-space: pre">
-Each field referenced in a @FieldCriterion must have a public getter method.
-</div>
-|}
-<br/>
+{{prettywarning|Each field referenced in a @FieldCriterion must have a public getter method.}}
 
 '''Marker Example'''
 
 
-<!-- code start-->
-<pre style="margin-left:20px; font-size:1.4em; background-color:#fdfdfd">
+<source lang="java">
 package com.cisco.oss.foundation.logging.structured.test;
 
 import com.cisco.oss.foundation.logging.structured.*;
@@ -671,7 +619,7 @@ return messagePayload;
 }
 
 }
-</pre><!-- code end-->
+</source>
 
 
 In the above example the generated formatter class will check if getSourceId() is equal to "sourceId1" AND getSourceType() is equal to "sourceType1" - if yes - COND_FORMAT_1 will be used.
@@ -700,9 +648,7 @@ Here is an XML example. Note that the minimum required elements and attributes a
 All other elements and attributes are optional and follow the same logic described above for the annotations.
 
 
-<!-- code start-->
-<pre style="margin-left:20px; font-size:1.4em; background-color:#fdfdfd">
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<source lang="xml">
 <!--
 ~ Copyright 2014 Cisco Systems, Inc.
 ~
@@ -827,7 +773,7 @@ All other elements and attributes are optional and follow the same logic describ
 </marker>
 
 </markers>
-</pre><!-- code end-->
+</source>
 
 
 
