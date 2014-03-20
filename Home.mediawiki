@@ -14,7 +14,7 @@ The Foundation Logging should be used in ALL Foundation java components.
 
 = Issue tracking =
 
-[[https://github.com/foundation-runtime/logging/issues Github Issues]]
+[https://github.com/foundation-runtime/logging/issues Github Issues]
 
 = Maven Info =
 
@@ -37,7 +37,7 @@ All releases are available in public maven repo.
 
 Following is a high level capture of the overall design of Foundation Logging:
 
-[[Image:https://foundation-runtime/logging/raw/master/images/VCSF%20Logging%20Design.jpg]]
+[[../../images/VCSF%20Logging%20Design.jpg]]
 
 
 * Users are expected to use the SLF4J API
