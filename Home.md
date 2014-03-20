@@ -44,7 +44,7 @@ Features and Design
 Following is a high level capture of the overall design of Foundation
 Logging:
 
-[../../images/VCSF%20Logging%20Design.jpg]
+![Image](/images/VCSF%20Logging%20Design.jpg?raw=true)
 
 -   Users are expected to use the SLF4J API
 -   Below that you can (optionally) use the Markers for Structured
