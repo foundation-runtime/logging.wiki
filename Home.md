@@ -44,7 +44,7 @@ Features and Design
 Following is a high level capture of the overall design of Foundation
 Logging:
 
-![Image](https://raw.githubusercontent.com/foundation-runtime/logging/master/images/VCSF%20Logging%20Design.jpg?token=4748515__eyJzY29wZSI6IlJhd0Jsb2I6Zm91bmRhdGlvbi1ydW50aW1lL2xvZ2dpbmcvbWFzdGVyL2ltYWdlcy9WQ1NGIExvZ2dpbmcgRGVzaWduLmpwZyIsImV4cGlyZXMiOjEzOTU5MTA2MjR9--cb795debe30cfb5ce217a9963eeaa897affe03ed?raw=true)
+![Image](https://raw.githubusercontent.com/foundation-runtime/logging/master/images/VCSF%20Logging%20Design.jpg?token=4748515__eyJzY29wZSI6IlJhd0Jsb2I6Zm91bmRhdGlvbi1ydW50aW1lL2xvZ2dpbmcvbWFzdGVyL2ltYWdlcy9WQ1NGIExvZ2dpbmcgRGVzaWduLmpwZyIsImV4cGlyZXMiOjEzOTU5MTA2MjR9--cb795debe30cfb5ce217a9963eeaa897affe03ed)
 
 -   Users are expected to use the SLF4J API
 -   Below that you can (optionally) use the Markers for Structured
