@@ -302,6 +302,23 @@ Usage example (The square braces are a must and are NOT place holders):
 FoundationLogger.asyncAppenderReferences=[rollingfile]
 ```
 
+### How to enable the Java Util Logging support
+Since the slf4j jul bridge is highly costly we support a simplified approach to bridge java util logging and log4j. You can optionally add the following to your log4j config file:
+
+``` {.ini}
+#First off enable the support by setting this flag. By default it is shut down.
+FoundationLogger.julSupportEnabled=true
+ 
+#Second thing to do is point java util logging to an '''existing''' log4j appender. Only File or Console appenders are supported.
+FoundationLogger.julAppenderRef=logfile
+ 
+#Set the java util logger level. Note: you need to use java util levels and not log4j levels
+jul.logger.org.glassfish=FINEST
+ 
+#In some cases, the java util logger may have been initialized with the wrong parent.
+#If you see the above level setting does not work, try setting the level using standard java util logging standards:
+org.glassfish.level=FINEST
+```
 Application State
 -----------------
 
