@@ -78,9 +78,12 @@ Configuring Log4j
 
 As we currently only support log4j, you must add the log4j configuration
 file to your classpath. Following are some tips and tricks on how to
-tweak the logging library to your needs..
+tweak the logging library to your needs.
 
-<<link to configuration wiki>>
+Note: logging-log4j
+
+[Configuration log4j 1.x support](log4j1.x-Configuration)
+[Configuration log4j 2.x support](log4j2.x-Configuration)
 
 Foundation Structured Logging
 -----------------------------
