@@ -69,7 +69,7 @@ configSchema.xml sample.
 
 
 ## properties file example
-```
+``` {.ini}
 logging.logger.uhe-infra.prefix.1=com.cisco
 logging.logger.uhe-infra.prefix.2=com.nds
 logging.logger.uhe-infra.prefix.3=audit.com
