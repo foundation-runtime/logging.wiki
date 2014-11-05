@@ -80,9 +80,10 @@ As we currently only support log4j, you must add the log4j configuration
 file to your classpath. Following are some tips and tricks on how to
 tweak the logging library to your needs.
 
-Note: logging-log4j
+Note: logging-log4j is based on log4j 1.x. and logging-log4j2 is based on log4j 2.x. Please use the below links for specific configuration instructions for each version.
 
 [Configuration log4j 1.x support](log4j1.x-Configuration)
+
 [Configuration log4j 2.x support](log4j2.x-Configuration)
 
 Foundation Structured Logging
