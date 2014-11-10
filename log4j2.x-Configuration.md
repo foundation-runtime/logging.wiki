@@ -132,18 +132,24 @@ logging Configuration explained
 
 ## Conversion Pattern
 The default one set by the library itself is:
-```%d{yyyy/MM/dd HH:mm:ss.SSS}{UTC} [%c{1}] [%t]:  %audit %p: %X{flowCtxt} %sl %errorcode %throwable{full} %n```
+``` {.ini}
+%d{yyyy/MM/dd HH:mm:ss.SSS}{UTC} [%c{1}] [%t]:  %audit %p: %X{flowCtxt} %sl %errorcode %throwable{full} %n
+```
 
 ## Changing ConversionPattern
 You can set any log4j 2 compatible pattern on any destination. For example:
-```logging.destination.console.logPattern=%d{yyyy/MM/dd HH:mm:ss.SSS}{UTC} %-5p: %X{flowCtxt} %sl{pretty}%n````
+``` {.ini}
+logging.destination.console.logPattern=%d{yyyy/MM/dd HH:mm:ss.SSS}{UTC} %-5p: %X{flowCtxt} %sl{pretty}%n
+```
 
 ## Turn Off Archiving Support
 By default logs are archived as tar.gz files. You can turn this off using teh destination section. Example:
-```logging.destination.logfile.archive=true```
+```  {.ini}
+logging.destination.logfile.archive=true
+```
 
 ## Configure Reload Period
-The logging-log4j inherits the reload mechanism from configuration-lib. You control this period the same as you would for any other application configuration. (https://github.com/foundation-runtime/configuration/wiki#configuration)[read here for more info.]
+The logging-log4j inherits the reload mechanism from configuration-lib. You control this period the same as you would for any other application configuration. (Read here for more info.)[https://github.com/foundation-runtime/configuration/wiki#configuration]
 
 ## Configure Roll on Startup
 
