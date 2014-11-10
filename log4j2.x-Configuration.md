@@ -19,9 +19,13 @@ This means that:
 Configuration is separated into 2 main sections: loggers and destinations.
 
 ####Loggers
+
+All logger info (besides logger packages) are inherited from root or a top level package (like log4j 1.x). [Read here to learn more](http://logging.apache.org/log4j/2.0/manual/architecture.html#Logger_Hierarchy) - LoggerConfig maps to a logger package within a group/alias in our terminology.
+
+
 For Loggers config section, the minimum basic required parameters is the 'packages' list ( you must specify at least 1). 
 
-Level, destinations etc. are inherited.
+Level, destinations etc. are inherited as per the above.
 
 Exception to the above is the root logger definition. You have to at least specify a level for and destination for root.
 
