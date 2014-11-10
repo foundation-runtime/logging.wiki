@@ -149,38 +149,29 @@ logging.destination.logfile.archive=true
 ```
 
 ## Configure Reload Period
-The logging-log4j inherits the reload mechanism from configuration-lib. You control this period the same as you would for any other application configuration. (Read here for more info.)[https://github.com/foundation-runtime/configuration/wiki#configuration]
+The logging-log4j inherits the reload mechanism from configuration-lib. You control this period the same as you would for any other application configuration. [Read here for more info.](https://github.com/foundation-runtime/configuration/wiki#configuration)
 
 ## Configure Roll on Startup
-
+As per the above you see there is a ON_STARTUP policy which you can enable. Enabled by default.
 
 ## Configure Max File Rolling Size
-
+If the rolling policy SIZE is enables you can change the 100 MB default like this:
+``` {.ini}
+logging.destination.logfile.rollingPolicy.2.type=SIZE
+logging.destination.logfile.rollingPolicy.2.unit=100 MB
+```
 
 ## Configure Max File Rolling Count
-
-
-## Keeping Files According to their Age
-
-
-## Control Exception Handling
-
-
-## How to Write to More than One File
-
-
-## How to Indent Multi Line Messages
+Currnently the max file number before files are deleted is 100 files and it can't be changed.
 
 
 ## How to Enable Asynchronous Logging
+logging-log4j2 uses the AsyncLogger by default. (Read here for more info)[http://logging.apache.org/log4j/2.0/manual/async.html]
 
-
-
-### How to enable the Java Util Logging support
 
 Application State
 -----------------
 
 In order to meet the requirement of "enabling persistent data" which is
-to print some logs at the beginning of each file - please use the
+to print some logs at the beginning of each rolling file - please use the
 ApplicationState class. See java doc for info on the API.
