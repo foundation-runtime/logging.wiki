@@ -10,6 +10,15 @@ logging-log4j2 is heavily dependent on the semantics illustrated by the configur
 3. Configuration support is based on 2 options: xml based _and/or_ config.properties. We recommend users use the xml configuration for the basic configuration and operators can override and add more configuration in the external properties file. Exmaples Below.
 4. The parsing code is fixed on the parameters names. besides from the logger group name / alias and the destination name all the names mentioned below are fixed and should not be changed.
 
+### Minimum Required configuration
+Configuration is seperated into 2 main sections: loggers and destinations.
+
+For Loggers the minimum needed is the packages (at least 1). Level, destination etc. are inherited.
+
+Exception to the aboe is the root logger definition. You have to at least specify a level for and destination for root.
+
+The below examples illustrate how you can set optionally destination for some logger groups or a different log pattern for others.
+
 loggin Configuration examples
 ================================
 
@@ -19,14 +28,14 @@ loggin Configuration examples
                    advanced="true" requiresRestart="false">
             <DefaultValue>
                 <StructureValue>
-                    <StructureMemberValue name="logger">
+                    <StructureMemberValue name="loggerName1">
                         <StructureValue index="alias1">
                             <StructureMemberValue name="prefix" index="1" value="com.cisco"/>
                             <StructureMemberValue name="prefix" index="2" value="audit.com"/>
                             <StructureMemberValue name="prefix" index="3" value="org.springframework"/>
                             <StructureMemberValue name="level" value="info"/>
                         </StructureValue>
-                        <StructureValue index="root">
+                        <StructureValue index="rootLoggerName">
                             <StructureMemberValue name="prefix" index="1" value="root"/>
                             <StructureMemberValue name="level" value="error"/>
                             <StructureMemberValue name="destinations" index="1" value="logfile"/>
