@@ -12,20 +12,28 @@ This means that:
 
 2. We recommend using the configuration-lib that comes with logging-log4j2 for this.
 
-3. Configuration support is based on 2 options: xml based _and/or_ config.properties. We recommend users use the xml configuration for the basic configuration and operators can override and add more configuration in the external properties file. Exmaples Below.
+3. Configuration support is based on 2 options: xml based _and/or_ config.properties. We recommend users use the xml configuration for the basic configuration and operators can override and add more configuration in the external properties file. Examples Below.
 
 4. The parsing code is fixed on the parameters names. besides from the logger group name / alias and the destination name all the names mentioned below are fixed and should not be changed.
 
 ### Minimum Required configuration
-Configuration is seperated into 2 main sections: loggers and destinations.
+Configuration is separated into 2 main sections: loggers and destinations.
 
+####Loggers
 For Loggers the minimum needed is the packages (at least 1). Level, destination etc. are inherited.
 
-Exception to the aboe is the root logger definition. You have to at least specify a level for and destination for root.
+Exception to the above is the root logger definition. You have to at least specify a level for and destination for root.
 
-The below examples illustrate how you can set optionally destination for some logger groups or a different log pattern for others.
+The below examples illustrate how you can set optionally destination for some logger groups or a different level for others.
 
-loggin Configuration examples
+####Destinations
+Currently we support 2 destinations: Console and File (random access file only).
+
+For all destination you must at least specify the destination type. Patterns are optional.
+
+For File destination you must least specify the log file path. It is recommended to state the rolling file policy. The below example illustrated the defaults to be used if no rolling policy is defined.
+
+logging Configuration examples
 ================================
 
 ## xml example - configSchema.xml
