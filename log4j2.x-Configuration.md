@@ -162,7 +162,7 @@ logging.destination.logfile.rollingPolicy.2.unit=100 MB
 ```
 
 ## Configure Max File Rolling Count
-Currnently the max file number before files are deleted is 100 files and it can't be changed.
+Currently the max file number before files are deleted is 100 files and it can't be changed.
 
 
 ## How to Enable Asynchronous Logging
