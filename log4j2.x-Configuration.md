@@ -14,10 +14,62 @@ loggin Configuration examples
 ================================
 
 ## xml example - configSchema.xml
-
+``` {.xml}
+<Parameter name="logging" type="STRUCTURE" base="logger.base" description="logger structure definition"
+                   advanced="true" requiresRestart="false">
+            <DefaultValue>
+                <StructureValue>
+                    <StructureMemberValue name="logger">
+                        <StructureValue index="alias1">
+                            <StructureMemberValue name="prefix" index="1" value="com.cisco"/>
+                            <StructureMemberValue name="prefix" index="2" value="audit.com"/>
+                            <StructureMemberValue name="prefix" index="3" value="org.springframework"/>
+                            <StructureMemberValue name="level" value="info"/>
+                        </StructureValue>
+                        <StructureValue index="root">
+                            <StructureMemberValue name="prefix" index="1" value="root"/>
+                            <StructureMemberValue name="level" value="error"/>
+                            <StructureMemberValue name="destinations" index="1" value="logfile"/>
+                            <StructureMemberValue name="destinations" index="2" value="console"/>
+                        </StructureValue>
+                        <StructureValue index="logging-marker">
+                            <StructureMemberValue name="prefix" index="1"
+                                                  value="com.cisco.oss.foundation.logging.structured"/>
+                            <StructureMemberValue name="level" value="debug"/>
+                        </StructureValue>
+                    </StructureMemberValue>
+                    <StructureMemberValue name="destination">
+                        <StructureValue index="logfile">
+                            <StructureMemberValue name="type" value="ROLLING_RANDOM_ACCESS_FILE"/>
+                            <StructureMemberValue name="fileName" value="./log/logging-log4j2.log"/>
+                            <StructureMemberValue name="archive" value="true"/>
+                            <StructureMemberValue name="rollingPolicy">
+                                <StructureValue index="1">
+                                    <StructureMemberValue name="type" value="ON_STARTUP"/>
+                                </StructureValue>
+                                <StructureValue index="2">
+                                    <StructureMemberValue name="type" value="SIZE"/>
+                                    <StructureMemberValue name="unit" value="100 MB"/>
+                                </StructureValue>
+                                <StructureValue index="3">
+                                    <StructureMemberValue name="type" value="TIME"/>
+                                    <StructureMemberValue name="unit" value="1"/>
+                                </StructureValue>
+                            </StructureMemberValue>
+                        </StructureValue>
+                        <StructureValue index="console">
+                            <StructureMemberValue name="type" value="CONSOLE"/>
+                            <StructureMemberValue name="logPattern"
+                                                  value="%d{yyyy/MM/dd HH:mm:ss.SSS}{UTC} %-5p: %X{flowCtxt} %sl{pretty}%n"/>
+                        </StructureValue>
+                    </StructureMemberValue>
+                </StructureValue>
+            </DefaultValue>
+        </Parameter>
+```
 
 ## properties file example
-**Note:**This is recommended to be used side by side with the above mentioned xml configuration.
+**Note:**It is recommended to be used side by side with the above mentioned xml configuration.
 
 ``` {.ini}
 logging.logger.uhe-infra.prefix.1=com.sun
