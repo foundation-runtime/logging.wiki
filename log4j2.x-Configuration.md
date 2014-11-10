@@ -165,7 +165,7 @@ Currently the max file number before files are deleted is 100 files and it can't
 
 
 ## How to Enable Asynchronous Logging
-logging-log4j2 uses the AsyncLogger by default. (Read here for more info)[http://logging.apache.org/log4j/2.0/manual/async.html]
+logging-log4j2 uses the AsyncLogger by default. [Read here for more info](http://logging.apache.org/log4j/2.0/manual/async.html)
 
 
 Application State
