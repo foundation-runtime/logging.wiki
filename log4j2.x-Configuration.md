@@ -4,10 +4,16 @@
 As opposed to the log4j 1.x equivalent, there is no need to enable the log4j2 implementation in configuration. The fact that this jar/dependency is in the classpath is sufficient. Just make sure no other slf4j bindings exist in your classpath and voilà it uses the below mentioned configuration scheme.
 
 ## How the configuration works
-logging-log4j2 is heavily dependent on the semantics illustrated by the configuration support within foundation runtime. This means that:
+logging-log4j2 is heavily dependent on the semantics illustrated by the configuration support within foundation runtime. 
+
+This means that:
+
 1. We rely on an existing implementation for commons-logging.
+
 2. We recommend using the configuration-lib that comes with logging-log4j2 for this.
+
 3. Configuration support is based on 2 options: xml based _and/or_ config.properties. We recommend users use the xml configuration for the basic configuration and operators can override and add more configuration in the external properties file. Exmaples Below.
+
 4. The parsing code is fixed on the parameters names. besides from the logger group name / alias and the destination name all the names mentioned below are fixed and should not be changed.
 
 ### Minimum Required configuration
