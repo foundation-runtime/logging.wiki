@@ -19,13 +19,13 @@ This means that:
 Configuration is separated into 2 main sections: loggers and destinations.
 
 ####Loggers
-For Loggers the minimum needed is the packages (at least 1). Level, destination etc. are inherited.
+For Loggers config section, the minimum basic required parameters is the 'packages' (at least 1). Level, destinations etc. are inherited.
 
 Exception to the above is the root logger definition. You have to at least specify a level for and destination for root.
 
 The below examples illustrate how you can set optionally destination for some logger groups or a different level for others.
 
-**_Note on Loggers: We support grouping of different java packages under the same logger (see alias in the example) so we can set the level and/or destinations once. This makes the configuration more readable and robust._**
+**_Note: We support grouping of different java packages under the same logger (see alias in the example) so we can set the level and/or destinations once. This makes the configuration more readable and robust._**
 
 ####Destinations
 Currently we support 2 destinations: Console and File (random access file only).
