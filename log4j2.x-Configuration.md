@@ -95,10 +95,10 @@ logging Configuration examples
 **Note:**It is recommended to be used side by side with the above mentioned xml configuration.
 
 ``` {.ini}
-logging.logger.uhe-infra.prefix.1=com.sun
-logging.logger.uhe-infra.prefix.2=com.oracle
-logging.logger.uhe-infra.prefix.3=audit.com
-logging.logger.uhe-infra.level=info
+logging.logger.alias1.prefix.1=com.sun
+logging.logger.alias1.prefix.2=com.oracle
+logging.logger.alias1.prefix.3=audit.com
+logging.logger.alias1.level=info
 
 logging.logger.root.level=error
 logging.logger.root.prefix.1=root
@@ -130,20 +130,20 @@ configuration.dynamicConfigReload.refreshDelay=3000
 logging Configuration explained
 ================================
 
-## Enable Logging Pattern
-
-
 ## Conversion Pattern
-
+The default one set by the library itself is:
+```%d{yyyy/MM/dd HH:mm:ss.SSS}{UTC} [%c{1}] [%t]:  %audit %p: %X{flowCtxt} %sl %errorcode %throwable{full} %n```
 
 ## Changing ConversionPattern
-
+You can set any log4j 2 compatible pattern on any destination. For example:
+```logging.destination.console.logPattern=%d{yyyy/MM/dd HH:mm:ss.SSS}{UTC} %-5p: %X{flowCtxt} %sl{pretty}%n````
 
 ## Turn Off Archiving Support
-
+By default logs are archived as tar.gz files. You can turn this off using teh destination section. Example:
+```logging.destination.logfile.archive=true```
 
 ## Configure Reload Period
-
+The logging-log4j inherits the reload mechanism from configuration-lib. You control this period the same as you would for any other application configuration. (https://github.com/foundation-runtime/configuration/wiki#configuration)[read here for more info.]
 
 ## Configure Roll on Startup
 
