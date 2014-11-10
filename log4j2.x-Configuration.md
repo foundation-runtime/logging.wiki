@@ -19,7 +19,9 @@ This means that:
 Configuration is separated into 2 main sections: loggers and destinations.
 
 ####Loggers
-For Loggers config section, the minimum basic required parameters is the 'packages' (at least 1). Level, destinations etc. are inherited.
+For Loggers config section, the minimum basic required parameters is the 'packages' list ( you must specify at least 1). 
+
+Level, destinations etc. are inherited.
 
 Exception to the above is the root logger definition. You have to at least specify a level for and destination for root.
 
@@ -30,7 +32,7 @@ The below examples illustrate how you can set optionally destination for some lo
 ####Destinations
 Currently we support 2 destinations: Console and File (random access file only).
 
-For all destination you must at least specify the destination type. Patterns are optional.
+For each destination you must at least specify the destination type. Patterns are optional.
 
 For File destination you must least specify the log file path. It is recommended to state the rolling file policy. The below example illustrated the defaults to be used if no rolling policy is defined.
 
