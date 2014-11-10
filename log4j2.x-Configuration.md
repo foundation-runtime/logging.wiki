@@ -25,6 +25,8 @@ Exception to the above is the root logger definition. You have to at least speci
 
 The below examples illustrate how you can set optionally destination for some logger groups or a different level for others.
 
+`**_Note on Loggers: We support grouping of different java packages under the same logger (see alias in the example) so we can set the level and/or destinations once. This makes the configuration more readable and robust._**`
+
 ####Destinations
 Currently we support 2 destinations: Console and File (random access file only).
 
@@ -174,3 +176,5 @@ Application State
 In order to meet the requirement of "enabling persistent data" which is
 to print some logs at the beginning of each rolling file - please use the
 ApplicationState class. See java doc for info on the API.
+
+***
