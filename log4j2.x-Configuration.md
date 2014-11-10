@@ -1,4 +1,3 @@
-# THIS PAGE IS UNDER CONSTRUCTION - PLEASE IGNORE IT'S CONTENT FOR THE TIME BEING
 
 ## Enable Foundation Logging
 As opposed to the log4j 1.x equivalent, there is no need to enable the log4j2 implementation in configuration. The fact that this jar/dependency is in the classpath is sufficient. Just make sure no other slf4j bindings exist in your classpath and voilà it uses the below mentioned configuration scheme.
