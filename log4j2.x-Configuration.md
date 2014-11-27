@@ -49,7 +49,7 @@ logging Configuration examples
                    advanced="true" requiresRestart="false">
             <DefaultValue>
                 <StructureValue>
-                    <StructureMemberValue name="loggerName1">
+                    <StructureMemberValue name="logger">
                         <StructureValue index="alias1">
                             <StructureMemberValue name="prefix" index="1" value="com.cisco"/>
                             <StructureMemberValue name="prefix" index="2" value="audit.com"/>
