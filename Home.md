@@ -404,8 +404,7 @@ the format strings returned by the annotations and even change the
 conditions internal logic.
 
 The schema file for this xml is located
-[http://ch-infra.il.nds.com/cabResources/messageFormat.xsd
-here](https://raw.githubusercontent.com/foundation-runtime/logging/master/logging-log4j/src/main/resources/messageFormat.xsd here "wikilink")
+[here](https://raw.githubusercontent.com/foundation-runtime/logging/master/logging-log4j/src/main/resources/messageFormat.xsd)
 
 The xml file has an a advantage over the annotations that it supports
 different formats for different appenders.
