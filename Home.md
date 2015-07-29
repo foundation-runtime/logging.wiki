@@ -536,12 +536,6 @@ described above for the annotations.
 </markers>
 ```
 
-UHE Developers Notes
---------------------
-
-The above guideline has omitted the log/audit guideline you may remember
-from Ex-NDS Wiki as it is currently under review.
-
 Q&A
 ===
 
