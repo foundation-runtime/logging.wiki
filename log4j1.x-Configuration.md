@@ -267,20 +267,17 @@ for changes to log file names as appropriate).
 
 
     ###################################################################################
-    #NDS - functionality - specific logger section:
-    #By default NDS functionality specific logging should occur from the "info" level.
-    #For more detailed logging 'log4j.logger.com.nds' can be assigned "debug" or "trace"
+    #Cisco - functionality - specific logger section:
+    #By default Cisco functionality specific logging should occur from the "info" level.
+    #For more detailed logging 'log4j.logger.com.cisco' can be assigned "debug" or "trace"
 
-    log4j.logger.com.nds=info
+    log4j.logger.com.cisco=info
 
     ###################################################################################
     #Handle noisy third party software modules:
     #Although root logger has a level of "error" by default, the following lines
     #guarantee that even if this level is changed, a few very noisy internal libraries
     #will remain quiet.
-
-    #communication utils
-    log4j.logger.com.nds.ch.utils.tsocket=error
 
     #spring logs
     log4j.logger.org.springframework=error
