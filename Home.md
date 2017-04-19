@@ -84,7 +84,6 @@ Note: logging-log4j is based on log4j 1.x. and logging-log4j2 is based on log4j 
 
 [Configuration log4j 1.x support](log4j1.x-Configuration)
 
-[Configuration log4j 2.x support](log4j2.x-Configuration)
 
 Foundation Structured Logging
 -----------------------------
